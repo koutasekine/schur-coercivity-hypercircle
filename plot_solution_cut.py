@@ -20,7 +20,6 @@ matplotlib.use("Agg")
 
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
-from matplotlib.transforms import Bbox  # noqa: E402
 from mpl_toolkits.mplot3d.art3d import Poly3DCollection  # noqa: E402
 
 
@@ -148,7 +147,7 @@ def main(argv):
             a, b = refine(tri, tv, 6)
             cut += a; cutv += b
 
-    fig = plt.figure(figsize=(3.6, 2.8))
+    fig = plt.figure(figsize=(4.0, 3.2))
     ax = fig.add_subplot(111, projection="3d")
     ax.add_collection3d(Poly3DCollection(outer, facecolors=cmap(norm(0.0)), edgecolor="none", linewidth=0, antialiased=False, rasterized=True))
     ax.add_collection3d(Poly3DCollection(cut, facecolors=cmap(norm(np.array(cutv))), edgecolor="none", linewidth=0, antialiased=False, rasterized=True))
@@ -162,11 +161,11 @@ def main(argv):
     ax.set_ylabel(r"$y$")
     ax.set_zlabel(r"$z$")
     ax.view_init(elev=25, azim=azim)
-    ax.set_box_aspect((1, 1, 1), zoom=0.8)
+    ax.set_box_aspect((1, 1, 1), zoom=1.0)
     sm = matplotlib.cm.ScalarMappable(norm=norm, cmap=cmap)
-    cb = fig.colorbar(sm, ax=ax, shrink=0.6, pad=0.12)
+    cb = fig.colorbar(sm, ax=ax, shrink=0.6, pad=0.15)
     cb.set_label(r"$\hat{u}$")
-    fig.savefig(argv[4], bbox_inches=Bbox.from_extents(0.2, 0.15, 3.55, 2.7), dpi=300, metadata={"CreationDate": None})
+    fig.savefig(argv[4], bbox_inches="tight", bbox_extra_artists=[ax.zaxis.label], pad_inches=0.02, dpi=300, metadata={"CreationDate": None})
     plt.close(fig)
     print("y = %g: cut polygons = %d, outer pieces = %d, max u on cut = %.6g" % (yc, len(polys), len(outer), max(max(v) for v in vals)))
     return 0

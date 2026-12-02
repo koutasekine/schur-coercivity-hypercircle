@@ -24,7 +24,6 @@ matplotlib.use("Agg")
 
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
-from matplotlib.transforms import Bbox  # noqa: E402
 from mpl_toolkits.mplot3d.art3d import Poly3DCollection  # noqa: E402
 
 
@@ -67,7 +66,7 @@ def main(argv):
     xyz = np.zeros((vid.max() + 1, 3))
     xyz[vid] = p[:, :3]
 
-    fig = plt.figure(figsize=(3.2, 2.8))
+    fig = plt.figure(figsize=(3.4, 3.2))
     ax = fig.add_subplot(111, projection="3d")
     poly = Poly3DCollection(xyz[bf], facecolor=(0.9, 0.9, 0.9), edgecolor="k", linewidth=0.2)
     ax.add_collection3d(poly)
@@ -81,8 +80,8 @@ def main(argv):
     ax.set_ylabel(r"$y$")
     ax.set_zlabel(r"$z$")
     ax.view_init(elev=25, azim=azim)
-    ax.set_box_aspect((1, 1, 1), zoom=0.8)
-    fig.savefig(argv[3], bbox_inches=Bbox.from_extents(0.2, 0.15, 3.15, 2.7), metadata={"CreationDate": None})
+    ax.set_box_aspect((1, 1, 1), zoom=1.0)
+    fig.savefig(argv[3], bbox_inches="tight", bbox_extra_artists=[ax.zaxis.label], pad_inches=0.02, metadata={"CreationDate": None})
     plt.close(fig)
     print("vertices = %d, tetrahedra = %d, boundary faces = %d" % (vid.max() + 1, t.shape[0], bf.shape[0]))
     return 0
