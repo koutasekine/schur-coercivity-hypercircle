@@ -1,0 +1,416 @@
+hostname: kemeko
+nproc: 384
+date: 2026-11-29T05:17:04+0000
+source: test_advection_FEM.cpp 1e0cc4412cc5a444a650dd78dbfe37ad
+build: g++ -I/home/egents/bench/domain-ext-g30-20261128/program -mavx512f -DNDEBUG -O3 -DKV_USE_AVX512 -fopenmp /home/egents/bench/domain-ext-g30-20261128/program/test_advection_FEM.cpp -o /home/egents/bench/domain-ext-g30-20261128/program/build/test_advection_FEM -lopenblas -lmpfr -lumfpack -lcholmod -larpack
+MKLROOT: (unset)
+LD_LIBRARY_PATH: /opt/OpenBLAS/lib
+ldd (BLAS, LAPACK, OpenMP):
+	libopenblas.so.0 => /opt/OpenBLAS/lib/libopenblas.so.0 (0x00007a68d9e00000)
+	libgomp.so.1 => /lib/x86_64-linux-gnu/libgomp.so.1 (0x00007a68d9aec000)
+	libblas.so.3 => /lib/x86_64-linux-gnu/libblas.so.3 (0x00007a68d9670000)
+	liblapack.so.3 => /lib/x86_64-linux-gnu/liblapack.so.3 (0x00007a68d8800000)
+OMP_NUM_THREADS: 384
+OPENBLAS_NUM_THREADS: 384
+MKL_NUM_THREADS: (unset)
+ADV_GRAPHICS_DIV: (unset)
+ADV_C0H_CACHE: /home/egents/bench/domain-ext-g30-20261128/program/results/kemeko/c0h_cache_decaprism.txt
+ADV_DIAG_Y: (unset)
+run: /usr/bin/time -v /home/egents/bench/domain-ext-g30-20261128/program/build/test_advection_FEM decaprism 2 1 2 30 1800 100000 27 4 1 1000  (ADV_PRECISION=17, ulimit -v 1887436800)
+arguments            : decaprism 2 1 2 30 1800 100000 27 4 1 1000
+domain               : decaprism (regular decagon of radius 1/2 about (1/2,1/2) rounded to 1/16) x (0,1)
+initial value        : 30
+[stage] constants begin elapsed=0.000 rss_kb=67584
+[stage] constants_lambda1 begin elapsed=0.000 rss_kb=67584
+[stage] constants_lambda1 end elapsed=9.762 rss_kb=652876
+[stage] constants_embedding begin elapsed=9.762 rss_kb=652876
+[stage] constants_embedding end elapsed=10.080 rss_kb=652876
+constants mesh       : h_e = 1/4 (exact rational), 12288 elements, 2673 vertices
+|Omega|              : [0.73437499999947342, 0.73437500000053091]
+lambda_1 lower bound : 29.973644232647057
+C_s2 upper (raw)     : 0.18265443676190588
+C_s4 upper (A.2)     : 0.30993024402202174
+C_s4 upper (A.3)     : 0.72821493674835458
+C_s4 upper (raw)     : 0.30993024402202174  (route A.2)
+C_s2 (rounded up)    : 1827/10000
+C_s4 (rounded up)    : 3100/10000
+constants time [s]   : 10.079932291999999
+[stage] constants end elapsed=10.080 rss_kb=652876
+[stage] newton begin elapsed=10.081 rss_kb=652876
+P^2,  h = 1/2 (exact rational)
+b                    : R [ -y+1/2, x-1/2, 0 ],  R = 27/4 (exact rational)
+g                    : g(u) = 1 + u + u^2 - a u^3,  a = 1/1000 (exact rational);  c0, c1, c2, c3 = 1/1, 1/1, 1/1, -1/1000;  deg g = 3
+hypercircle degree q : 6  ( = max(p_b + k - 1, (deg g) k),  p_b = 1 )
+Number of elements   : 1536
+Number of dof        : 2673
+Number of unknowns   : 1519
+194 [msec]
+i = 0, 1.7745530438921877 <= 1.1368683772161603e-13
+i = 1, 0.26788173858404457 <= 1.1368683772161603e-13
+i = 2, 0.15565157485906805 <= 1.1368683772161603e-13
+i = 3, 0.023851147263938697 <= 1.1368683772161603e-13
+i = 4, 0.00071847209520514862 <= 1.1368683772161603e-13
+i = 5, 4.6741829308299783e-07 <= 1.1368683772161603e-13
+i = 6, 2.2228270889798496e-13 <= 1.1368683772161603e-13
+Convergence : i = 7, 8.9810126906011829e-16 <= 1.1368683772161603e-13
+1400 [msec]
+Convergence          : true
+max | uh |           : 69.673859531241206
+(F'u^,u^) upper     : -9271.8153279208746
+|u^|_H10^2 lower    : 10006.726308154013
+(F'u^,u^)/|u^|^2 up : -0.92655830112648385
+[stage] newton end elapsed=11.989 rss_kb=652876
+Graphics             : 6144 points / 1536 cells -> advection_2dfem_points.dat, advection_2dfem_cells.dat
+
+--- verified || I_{V_perp} - S || (non-self-adjoint) ---
+[stage] mesh_and_spaces begin elapsed=11.998 rss_kb=652876
+[value] reduced V_N (ni)     : 1519
+[value] RT_6 (nr)          : 352128
+[value] broken P_6 (nb)     : 129024
+[stage] mesh_and_spaces end elapsed=12.004 rss_kb=652876
+[value] dense working set    : 168.86630968749523 GiB
+[value] saddle solve (est)   : 21930.146870693134 h  (one lss, 3038 right hand sides)
+[stage] materials begin elapsed=12.006 rss_kb=652876
+Linear solver Check || I - RA || < 1: 2.8438742073158299e-13 < 1 ?
+Linear solver Check || I - RA || < 1: 2.8438742073158299e-13 < 1 ?
+[stage] materials end elapsed=133.061 rss_kb=21083276
+[stage] saddle_assembly begin elapsed=133.061 rss_kb=21083276
+[stage] saddle_assembly end elapsed=136.049 rss_kb=26100612
+[value]   saddle scaling exponent min/max : -13 9
+[stage] saddle_lss begin elapsed=141.422 rss_kb=34808108
+[stage] saddle_lss end elapsed=50159.905 rss_kb=186305808
+[value]   saddle ||RA-I||_inf sup : 1.2321975054035231e-06
+[value]   saddle residual sup     : 3.9064241834073805e-07
+[value]   saddle rows done        : 481152
+[value]   saddle verify stage     : 4
+[stage] Y_Yt_assembly begin elapsed=50182.637 rss_kb=186305808
+[stage] Y_Yt_assembly end elapsed=52655.493 rss_kb=186305808
+[stage] second_term begin elapsed=52655.493 rss_kb=186305808
+Linear solver Check || I - RA || < 1: 1.2490522143057212e-12 < 1 ?
+Linear solver Check || I - RA || < 1: 1.2490522143057212e-12 < 1 ?
+[stage] eigsymge Yh elapsed=52659.100 rss_kb=186305808
+[value]   Y-hat shift t        : 0.00021015786811590483
+[value]   X-hat shift t        : 0.00020692969376005603
+[value]   upper (matrix+flux) : 0.17389270646348609
+[value]   lam_max(YAY,Y) sup   : 0.030238673361196133
+[stage] second_term end elapsed=52661.010 rss_kb=186305808
+[stage] lambda_min_form begin elapsed=52661.010 rss_kb=186305808
+Linear solver Check || I - RA || < 1: 46.44728995859893 < 1 ?
+[value]   lambda_min form      : no bound   [reference]
+[stage] lambda_min_form end elapsed=52662.220 rss_kb=186305808
+[stage] second_term_lower begin elapsed=52662.220 rss_kb=186305808
+[stage] lower_bound_of_X lss_Sr (m = 50255) elapsed=52676.102 rss_kb=186305808
+Linear solver Check || I - RA || < 1: 2.8438742073158299e-13 < 1 ?
+[stage] lower_bound_of_X lss_K elapsed=52792.960 rss_kb=198273508
+Linear solver Check || I - RA || < 1: 5.5253459418288644e-05 < 1 ?
+[stage] eigsym Xdn_psd elapsed=53277.167 rss_kb=318964644
+[stage] lower_bound_of_X lss_Sr (m = 50255) elapsed=53293.976 rss_kb=318964644
+Linear solver Check || I - RA || < 1: 2.8438742073158299e-13 < 1 ?
+[stage] lower_bound_of_X lss_K elapsed=53410.469 rss_kb=318964644
+Linear solver Check || I - RA || < 1: 5.5253459418288644e-05 < 1 ?
+[stage] eigsym Xdn_psd elapsed=53908.220 rss_kb=319027956
+[value]   lower bound of the 2nd term not available: a lower point matrix is not positive semidefinite; no lower bound is claimed
+[value]   lambda_min(Xdn)      : -8.380936065011308e-07 / -7.9911590996611933e-07 (tilde)
+[stage] second_term_lower end elapsed=53911.664 rss_kb=319027956
+[stage] C_h begin elapsed=53911.664 rss_kb=319027956
+[stage] C_0h begin elapsed=53911.664 rss_kb=319027956
+[stage] C_0h ondemand begin (class [1/1 1/1 285/29 100/29 256/29 356/29], d = 1) elapsed=53911.665 rss_kb=319027956
+[stage] C_0h ondemand end elapsed=54210.554 rss_kb=319027956
+[stage] C_0h ondemand begin (class [1/1 256/29 285/29 285/29 356/29 1/1], d = 1) elapsed=54210.555 rss_kb=319027956
+[stage] C_0h ondemand end elapsed=54511.023 rss_kb=319027956
+[stage] C_0h ondemand begin (class [1/1 256/29 356/29 285/29 285/29 100/29], d = 1) elapsed=54511.026 rss_kb=319027956
+[stage] C_0h ondemand end elapsed=54813.166 rss_kb=319027956
+[stage] C_0h ondemand begin (class [1/1 1/1 256/29 100/29 285/29 285/29], d = 1) elapsed=54813.167 rss_kb=319027956
+[stage] C_0h ondemand end elapsed=55114.426 rss_kb=319027956
+[stage] C_0h ondemand begin (class [1/1 4/1 281/25 37/5 256/25 441/25], d = 1) elapsed=55114.461 rss_kb=319027956
+[stage] C_0h ondemand end elapsed=55428.109 rss_kb=319027956
+[stage] C_0h ondemand begin (class [1/1 256/25 356/25 281/25 441/25 4/1], d = 1) elapsed=55428.111 rss_kb=319027956
+[stage] C_0h ondemand end elapsed=55742.911 rss_kb=319027956
+[stage] C_0h ondemand begin (class [1/1 4/1 356/25 37/5 441/25 256/25], d = 1) elapsed=55742.918 rss_kb=319027956
+[stage] C_0h ondemand end elapsed=56055.961 rss_kb=319027956
+[stage] C_0h ondemand begin (class [1/1 64/25 441/100 89/25 281/100 37/20], d = 1) elapsed=56055.963 rss_kb=319027956
+[stage] C_0h ondemand end elapsed=56370.897 rss_kb=319027956
+[stage] C_0h ondemand begin (class [1/1 4/1 256/25 37/5 281/25 356/25], d = 1) elapsed=56370.905 rss_kb=319027956
+[stage] C_0h ondemand end elapsed=56683.318 rss_kb=319027956
+[stage] C_0h ondemand begin (class [1/1 256/25 441/25 281/25 356/25 37/5], d = 1) elapsed=56683.346 rss_kb=319027956
+[stage] C_0h ondemand end elapsed=56995.925 rss_kb=319027956
+[stage] C_0h ondemand begin (class [1/1 185/16 17/1 233/16 16/1 489/16], d = 1) elapsed=56995.932 rss_kb=319027956
+[stage] C_0h ondemand end elapsed=57325.913 rss_kb=319027956
+[stage] C_0h ondemand begin (class [1/1 16/1 441/16 17/1 489/16 185/16], d = 1) elapsed=57325.919 rss_kb=319027956
+[stage] C_0h ondemand end elapsed=57654.026 rss_kb=319027956
+[stage] C_0h ondemand begin (class [1/1 185/16 441/16 233/16 489/16 16/1], d = 1) elapsed=57654.027 rss_kb=319027956
+[stage] C_0h ondemand end elapsed=57983.246 rss_kb=319027956
+[stage] C_0h ondemand begin (class [1/1 256/185 489/185 441/185 272/185 233/185], d = 1) elapsed=57983.252 rss_kb=319027956
+[stage] C_0h ondemand end elapsed=58313.195 rss_kb=319027956
+[stage] C_0h ondemand begin (class [1/1 185/16 16/1 233/16 17/1 441/16], d = 1) elapsed=58313.196 rss_kb=319027956
+[stage] C_0h ondemand end elapsed=58643.481 rss_kb=319027956
+[stage] C_0h ondemand begin (class [1/1 16/1 489/16 17/1 441/16 233/16], d = 1) elapsed=58643.508 rss_kb=319027956
+[stage] C_0h ondemand end elapsed=58974.703 rss_kb=319027956
+[stage] C_0h ondemand begin (class [1/1 233/25 281/25 244/25 256/25 20/1], d = 1) elapsed=58974.710 rss_kb=319027956
+[stage] C_0h ondemand end elapsed=59248.893 rss_kb=319027956
+[stage] C_0h ondemand begin (class [1/1 256/25 489/25 281/25 20/1 233/25], d = 1) elapsed=59248.895 rss_kb=319027956
+[stage] C_0h ondemand end elapsed=59521.617 rss_kb=319027956
+[stage] C_0h ondemand begin (class [1/1 233/25 489/25 244/25 20/1 256/25], d = 1) elapsed=59521.618 rss_kb=319027956
+[stage] C_0h ondemand end elapsed=59795.804 rss_kb=319027956
+[stage] C_0h ondemand begin (class [1/1 256/233 500/233 489/233 281/233 244/233], d = 1) elapsed=59795.806 rss_kb=319027956
+[stage] C_0h ondemand end elapsed=60068.182 rss_kb=319027956
+[stage] C_0h ondemand begin (class [1/1 233/25 256/25 244/25 281/25 489/25], d = 1) elapsed=60068.183 rss_kb=319027956
+[stage] C_0h ondemand end elapsed=60340.924 rss_kb=319027956
+[stage] C_0h ondemand begin (class [1/1 256/25 20/1 281/25 489/25 244/25], d = 1) elapsed=60340.955 rss_kb=319027956
+[stage] C_0h ondemand end elapsed=60613.925 rss_kb=319027956
+[stage] C_0h ondemand begin (class [1/1 221/29 256/29 244/29 285/29 477/29], d = 1) elapsed=60613.939 rss_kb=319027956
+[stage] C_0h ondemand end elapsed=60905.637 rss_kb=319027956
+[stage] C_0h ondemand begin (class [1/1 256/29 500/29 285/29 477/29 244/29], d = 1) elapsed=60905.646 rss_kb=319027956
+[stage] C_0h ondemand end elapsed=61195.138 rss_kb=319027956
+[stage] C_0h ondemand begin (class [1/1 221/29 477/29 244/29 500/29 256/29], d = 1) elapsed=61195.139 rss_kb=319027956
+[stage] C_0h ondemand end elapsed=61487.159 rss_kb=319027956
+[stage] C_0h ondemand begin (class [1/1 256/221 500/221 477/221 285/221 244/221], d = 1) elapsed=61487.161 rss_kb=319027956
+[stage] C_0h ondemand end elapsed=61776.068 rss_kb=319027956
+[stage] C_0h ondemand begin (class [1/1 221/29 285/29 244/29 256/29 500/29], d = 1) elapsed=61776.070 rss_kb=319027956
+[stage] C_0h ondemand end elapsed=62066.131 rss_kb=319027956
+[stage] C_0h ondemand begin (class [1/1 256/29 477/29 285/29 500/29 221/29], d = 1) elapsed=62066.164 rss_kb=319027956
+[stage] C_0h ondemand end elapsed=62354.786 rss_kb=319027956
+[stage] C_0h ondemand begin (class [1/1 144/29 256/29 221/29 285/29 400/29], d = 1) elapsed=62354.800 rss_kb=319027956
+[stage] C_0h ondemand end elapsed=62593.618 rss_kb=319027956
+[stage] C_0h ondemand begin (class [1/1 256/29 477/29 285/29 400/29 221/29], d = 1) elapsed=62593.619 rss_kb=319027956
+[stage] C_0h ondemand end elapsed=62836.329 rss_kb=319027956
+[stage] C_0h ondemand begin (class [1/1 144/29 400/29 221/29 477/29 256/29], d = 1) elapsed=62836.331 rss_kb=319027956
+[stage] C_0h ondemand end elapsed=63077.237 rss_kb=319027956
+[stage] C_0h ondemand begin (class [1/1 16/9 53/16 25/9 95/48 221/144], d = 1) elapsed=63077.239 rss_kb=319027956
+[stage] C_0h ondemand end elapsed=63318.337 rss_kb=319027956
+[stage] C_0h ondemand begin (class [1/1 144/29 285/29 221/29 256/29 477/29], d = 1) elapsed=63318.338 rss_kb=319027956
+[stage] C_0h ondemand end elapsed=63559.619 rss_kb=319027956
+[stage] C_0h ondemand begin (class [1/1 256/29 400/29 285/29 477/29 144/29], d = 1) elapsed=63559.647 rss_kb=319027956
+[stage] C_0h ondemand end elapsed=63801.099 rss_kb=319027956
+[stage] C_0h ondemand begin (class [1/1 73/25 256/25 144/25 281/25 329/25], d = 1) elapsed=63801.106 rss_kb=319027956
+[stage] C_0h ondemand end elapsed=64038.853 rss_kb=319027956
+[stage] C_0h ondemand begin (class [1/1 256/25 16/1 281/25 329/25 144/25], d = 1) elapsed=64038.854 rss_kb=319027956
+[stage] C_0h ondemand end elapsed=64275.869 rss_kb=319027956
+[stage] C_0h ondemand begin (class [1/1 73/25 329/25 144/25 16/1 256/25], d = 1) elapsed=64275.870 rss_kb=319027956
+[stage] C_0h ondemand end elapsed=64512.285 rss_kb=319027956
+[stage] C_0h ondemand begin (class [1/1 256/73 400/73 329/73 281/73 144/73], d = 1) elapsed=64512.287 rss_kb=319027956
+[stage] C_0h ondemand end elapsed=64749.606 rss_kb=319027956
+[stage] C_0h ondemand begin (class [1/1 73/25 281/25 144/25 256/25 16/1], d = 1) elapsed=64749.608 rss_kb=319027956
+[stage] C_0h ondemand end elapsed=64987.986 rss_kb=319027956
+[stage] C_0h ondemand begin (class [1/1 256/25 329/25 281/25 16/1 73/25], d = 1) elapsed=64988.014 rss_kb=319027956
+[stage] C_0h ondemand end elapsed=65224.210 rss_kb=319027956
+[stage] C_0h ondemand begin (class [1/1 25/16 16/1 73/16 17/1 281/16], d = 1) elapsed=65224.216 rss_kb=319027956
+[stage] C_0h ondemand end elapsed=65471.866 rss_kb=319027956
+[stage] C_0h ondemand begin (class [1/1 256/25 329/25 281/25 272/25 73/25], d = 1) elapsed=65471.868 rss_kb=319027956
+[stage] C_0h ondemand end elapsed=65718.629 rss_kb=319027956
+[stage] C_0h ondemand begin (class [1/1 25/16 17/1 73/16 16/1 329/16], d = 1) elapsed=65718.630 rss_kb=319027956
+[stage] C_0h ondemand end elapsed=65966.219 rss_kb=319027956
+[stage] C_0h ondemand begin (class [1/1 25/16 281/16 73/16 329/16 16/1], d = 1) elapsed=65966.220 rss_kb=319027956
+[stage] C_0h ondemand end elapsed=66213.629 rss_kb=319027956
+[stage] C_0h ondemand begin (class [1/1 16/1 329/16 17/1 281/16 73/16], d = 1) elapsed=66213.630 rss_kb=319027956
+[stage] C_0h ondemand end elapsed=66461.006 rss_kb=319027956
+[stage] C_0h ondemand begin (class [1/1 16/1 281/16 17/1 329/16 25/16], d = 1) elapsed=66461.020 rss_kb=319027956
+[stage] C_0h ondemand end elapsed=66708.820 rss_kb=319027956
+[value]   C_0h classes        : 46 (d = 1; dictionary 0, cache 0, computed 46)
+[value]   C_0h cache file     : /home/egents/bench/domain-ext-g30-20261128/program/results/kemeko/c0h_cache_decaprism.txt
+[value]   C_0h class          : key [1/1 1/1 285/29 100/29 256/29 356/29], 96 elements, computed, C_d^2/h^2 <= 0.025262202502300001 (string 0.0252622025023), time [s] 298.88908797199838
+[value]   C_0h class          : key [1/1 256/29 285/29 285/29 356/29 1/1], 32 elements, computed, C_d^2/h^2 <= 0.031729992746800002 (string 0.0317299927468), time [s] 300.46795179099718
+[value]   C_0h class          : key [1/1 256/29 356/29 285/29 285/29 100/29], 32 elements, computed, C_d^2/h^2 <= 0.029996955938900002 (string 0.0299969559389), time [s] 302.13961426400056
+[value]   C_0h class          : key [1/1 1/1 256/29 100/29 285/29 285/29], 32 elements, computed, C_d^2/h^2 <= 0.025422048750000002 (string 0.0254220487500), time [s] 301.25913665500411
+[value]   C_0h class          : key [1/1 4/1 281/25 37/5 256/25 441/25], 56 elements, computed, C_d^2/h^2 <= 0.023010799323900002 (string 0.0230107993239), time [s] 313.64810832199873
+[value]   C_0h class          : key [1/1 256/25 356/25 281/25 441/25 4/1], 32 elements, computed, C_d^2/h^2 <= 0.0288687015501 (string 0.0288687015501), time [s] 314.80024788199808
+[value]   C_0h class          : key [1/1 4/1 356/25 37/5 441/25 256/25], 40 elements, computed, C_d^2/h^2 <= 0.021555576563700003 (string 0.0215555765637), time [s] 313.04257358000177
+[value]   C_0h class          : key [1/1 64/25 441/100 89/25 281/100 37/20], 24 elements, computed, C_d^2/h^2 <= 0.025161402491500003 (string 0.0251614024915), time [s] 314.93454181199922
+[value]   C_0h class          : key [1/1 4/1 256/25 37/5 281/25 356/25], 32 elements, computed, C_d^2/h^2 <= 0.022504590731100001 (string 0.0225045907311), time [s] 312.41334085499693
+[value]   C_0h class          : key [1/1 256/25 441/25 281/25 356/25 37/5], 8 elements, computed, C_d^2/h^2 <= 0.027721488550700002 (string 0.0277214885507), time [s] 312.57930285199836
+[value]   C_0h class          : key [1/1 185/16 17/1 233/16 16/1 489/16], 56 elements, computed, C_d^2/h^2 <= 0.021662392737100002 (string 0.0216623927371), time [s] 329.98145864300022
+[value]   C_0h class          : key [1/1 16/1 441/16 17/1 489/16 185/16], 32 elements, computed, C_d^2/h^2 <= 0.028616109859700003 (string 0.0286161098597), time [s] 328.10710840799584
+[value]   C_0h class          : key [1/1 185/16 441/16 233/16 489/16 16/1], 40 elements, computed, C_d^2/h^2 <= 0.0222211198406 (string 0.0222211198406), time [s] 329.21939237300103
+[value]   C_0h class          : key [1/1 256/185 489/185 441/185 272/185 233/185], 24 elements, computed, C_d^2/h^2 <= 0.022952777635000001 (string 0.0229527776350), time [s] 329.94279862699477
+[value]   C_0h class          : key [1/1 185/16 16/1 233/16 17/1 441/16], 32 elements, computed, C_d^2/h^2 <= 0.021185494851600001 (string 0.0211854948516), time [s] 330.28486424800212
+[value]   C_0h class          : key [1/1 16/1 489/16 17/1 441/16 233/16], 8 elements, computed, C_d^2/h^2 <= 0.0282594504215 (string 0.0282594504215), time [s] 331.1954314609975
+[value]   C_0h class          : key [1/1 233/25 281/25 244/25 256/25 20/1], 56 elements, computed, C_d^2/h^2 <= 0.021439418522900003 (string 0.0214394185229), time [s] 274.1832067189971
+[value]   C_0h class          : key [1/1 256/25 489/25 281/25 20/1 233/25], 32 elements, computed, C_d^2/h^2 <= 0.029123821716100003 (string 0.0291238217161), time [s] 272.72192968099989
+[value]   C_0h class          : key [1/1 233/25 489/25 244/25 20/1 256/25], 40 elements, computed, C_d^2/h^2 <= 0.022895091892800003 (string 0.0228950918928), time [s] 274.18608624700573
+[value]   C_0h class          : key [1/1 256/233 500/233 489/233 281/233 244/233], 24 elements, computed, C_d^2/h^2 <= 0.022751602942400001 (string 0.0227516029424), time [s] 272.37542442399717
+[value]   C_0h class          : key [1/1 233/25 256/25 244/25 281/25 489/25], 32 elements, computed, C_d^2/h^2 <= 0.021327440319300003 (string 0.0213274403193), time [s] 272.74104612199881
+[value]   C_0h class          : key [1/1 256/25 20/1 281/25 489/25 244/25], 8 elements, computed, C_d^2/h^2 <= 0.028963691816700003 (string 0.0289636918167), time [s] 272.96956150900223
+[value]   C_0h class          : key [1/1 221/29 256/29 244/29 285/29 477/29], 56 elements, computed, C_d^2/h^2 <= 0.021384467611200001 (string 0.0213844676112), time [s] 291.69812615700357
+[value]   C_0h class          : key [1/1 256/29 500/29 285/29 477/29 244/29], 32 elements, computed, C_d^2/h^2 <= 0.0286685914733 (string 0.0286685914733), time [s] 289.491583514995
+[value]   C_0h class          : key [1/1 221/29 477/29 244/29 500/29 256/29], 40 elements, computed, C_d^2/h^2 <= 0.022606115202700002 (string 0.0226061152027), time [s] 292.0199558220047
+[value]   C_0h class          : key [1/1 256/221 500/221 477/221 285/221 244/221], 24 elements, computed, C_d^2/h^2 <= 0.022829854252700003 (string 0.0228298542527), time [s] 288.90705474100105
+[value]   C_0h class          : key [1/1 221/29 285/29 244/29 256/29 500/29], 32 elements, computed, C_d^2/h^2 <= 0.0216125547729 (string 0.0216125547729), time [s] 290.0618261990021
+[value]   C_0h class          : key [1/1 256/29 477/29 285/29 500/29 221/29], 8 elements, computed, C_d^2/h^2 <= 0.028903332440200002 (string 0.0289033324402), time [s] 288.62184224000521
+[value]   C_0h class          : key [1/1 144/29 256/29 221/29 285/29 400/29], 56 elements, computed, C_d^2/h^2 <= 0.021763765559300003 (string 0.0217637655593), time [s] 238.8182928929964
+[value]   C_0h class          : key [1/1 256/29 477/29 285/29 400/29 221/29], 32 elements, computed, C_d^2/h^2 <= 0.027601684715000002 (string 0.0276016847150), time [s] 242.70998049799528
+[value]   C_0h class          : key [1/1 144/29 400/29 221/29 477/29 256/29], 40 elements, computed, C_d^2/h^2 <= 0.021534870552500002 (string 0.0215348705525), time [s] 240.9057962720035
+[value]   C_0h class          : key [1/1 16/9 53/16 25/9 95/48 221/144], 24 elements, computed, C_d^2/h^2 <= 0.0237935003312 (string 0.0237935003312), time [s] 241.09792274400388
+[value]   C_0h class          : key [1/1 144/29 285/29 221/29 256/29 477/29], 32 elements, computed, C_d^2/h^2 <= 0.022386114747600001 (string 0.0223861147476), time [s] 241.28064227900177
+[value]   C_0h class          : key [1/1 256/29 400/29 285/29 477/29 144/29], 8 elements, computed, C_d^2/h^2 <= 0.028357894845700001 (string 0.0283578948457), time [s] 241.45140668400563
+[value]   C_0h class          : key [1/1 73/25 256/25 144/25 281/25 329/25], 56 elements, computed, C_d^2/h^2 <= 0.023554323905700003 (string 0.0235543239057), time [s] 237.74696537699492
+[value]   C_0h class          : key [1/1 256/25 16/1 281/25 329/25 144/25], 32 elements, computed, C_d^2/h^2 <= 0.028858181025500002 (string 0.0288581810255), time [s] 237.01467268999841
+[value]   C_0h class          : key [1/1 73/25 329/25 144/25 16/1 256/25], 40 elements, computed, C_d^2/h^2 <= 0.022125003501400002 (string 0.0221250035014), time [s] 236.4155177520006
+[value]   C_0h class          : key [1/1 256/73 400/73 329/73 281/73 144/73], 24 elements, computed, C_d^2/h^2 <= 0.027102799076000002 (string 0.0271027990760), time [s] 237.31900621599925
+[value]   C_0h class          : key [1/1 73/25 281/25 144/25 256/25 16/1], 32 elements, computed, C_d^2/h^2 <= 0.023781390438 (string 0.0237813904380), time [s] 238.37857947000157
+[value]   C_0h class          : key [1/1 256/25 329/25 281/25 16/1 73/25], 8 elements, computed, C_d^2/h^2 <= 0.030112709322900003 (string 0.0301127093229), time [s] 236.19603160100087
+[value]   C_0h class          : key [1/1 25/16 16/1 73/16 17/1 281/16], 48 elements, computed, C_d^2/h^2 <= 0.026393643652700003 (string 0.0263936436527), time [s] 247.65005437900254
+[value]   C_0h class          : key [1/1 256/25 329/25 281/25 272/25 73/25], 24 elements, computed, C_d^2/h^2 <= 0.031539242544900002 (string 0.0315392425449), time [s] 246.76114093800425
+[value]   C_0h class          : key [1/1 25/16 17/1 73/16 16/1 329/16], 40 elements, computed, C_d^2/h^2 <= 0.025428678756600001 (string 0.0254286787566), time [s] 247.58917883099639
+[value]   C_0h class          : key [1/1 25/16 281/16 73/16 329/16 16/1], 40 elements, computed, C_d^2/h^2 <= 0.023690891027400001 (string 0.0236908910274), time [s] 247.4082171459886
+[value]   C_0h class          : key [1/1 16/1 329/16 17/1 281/16 73/16], 24 elements, computed, C_d^2/h^2 <= 0.031875714698900007 (string 0.0318757146989), time [s] 247.37640261198976
+[value]   C_0h class          : key [1/1 16/1 281/16 17/1 329/16 25/16], 16 elements, computed, C_d^2/h^2 <= 0.033098154060900005 (string 0.0330981540609), time [s] 247.80040674000338
+[value]   C_0h^2 (upper)      : 0.0035551540180786137
+[value]   C_0h (upper)        : 0.059625112310825998
+[stage] C_0h end elapsed=66709.820 rss_kb=319027956
+Linear solver Check || I - RA || < 1: 2.8438742073158299e-13 < 1 ?
+Linear solver Check || I - RA || < 1: 6.6268823342269637e-11 < 1 ?
+[value]   C_h^2               : [0.0055162178128420856, 0.0055162178128420865]
+[value]   C_h                 : [0.07427124485857288, 0.07427124485857288]
+[stage] C_h end elapsed=66866.862 rss_kb=319027956
+[stage] first_term begin elapsed=66866.862 rss_kb=319027956
+[value]   C_p (unit square)   : 0.1827
+[value]   ||b||_inf           : 3.4788703716149012
+[value]   ||div b||_inf       : 1.2079226507921703e-13
+[value]   ||g'[u^]||_inf      : 125.78437895654504
+[value]   C1bar / C2bar       : 26.459676406975685 / 12.82103278047998
+[value]   C1*bar / Kbar       : 26.459676406975706 / 1.9651931053010967
+[value]   upper = C_h C2bar   : 0.95223406497881813
+[value]   <= 1st + 2nd        : 1.1261267714423042
+[stage] first_term end elapsed=66866.862 rss_kb=319027956
+[stage] coercivity begin elapsed=66866.862 rss_kb=319027956
+[value]   gamma (one-sided)   : 125.78437895654505
+[value]   C_h^2 gamma         : 0.69385403177737348
+[value]   nu = min(C_h^2 gamma, C_h C2bar) : 0.69385403177737348
+[value]   1 - mu (upper)      : 0.86774673824085957
+[value]   alpha               : 0.13225326175914043
+[value]   ||S^-1|| <=         : 7.5612501854298273
+[stage] coercivity end elapsed=66866.862 rss_kb=319027956
+[stage] residuals begin elapsed=66866.862 rss_kb=319027956
+Linear solver Check || I - RA || < 1: 2.8438742073158299e-13 < 1 ?
+Linear solver Check || I - RA || < 1: 1.2316146371947117e-12 < 1 ?
+[value]   delta (flux)        : 10.303308494075807
+[value]   ||T^-1 g_N||        : 4.1953561286033598e-10
+[value]   ||C T^-1 g_N||      : 1.63895535541478e-11
+[stage] residuals end elapsed=66872.412 rss_kb=319027956
+[stage] tau_T_TB_CT begin elapsed=66872.413 rss_kb=319027956
+[value]   tau_TB Y-hat shift t : 0.00021015786811590483
+Linear solver Check || I - RA || < 1: 1.2490522143057212e-12 < 1 ?
+Linear solver Check || I - RA || < 1: 1.2490522143057212e-12 < 1 ?
+[stage] eigsymge tau_TB (Sr, Yh) elapsed=66875.299 rss_kb=319027956
+[value]   ||T^-1 B||          : 0.92719734706726531
+[value]   tau_CT X-hat shift t : 0.00020692969376005603
+Linear solver Check || I - RA || < 1: 1.2490522143057212e-12 < 1 ?
+Linear solver Check || I - RA || < 1: 1.2490522143057212e-12 < 1 ?
+[stage] eigsymge tau_CT (Xh, Sr) elapsed=66879.789 rss_kb=319027956
+[value]   ||C T^-1||          : 0.92699417652727079
+Linear solver Check || I - RA || < 1: 1.2490522143057212e-12 < 1 ?
+Linear solver Check || I - RA || < 1: 1.2490522143057212e-12 < 1 ?
+[stage] eigsymge tau_T (Sr, Sr) elapsed=66884.219 rss_kb=319027956
+[value]   ||T^-1||            : 5.0553846634941344
+[stage] tau_T_TB_CT end elapsed=66886.030 rss_kb=319027956
+[stage] eta begin elapsed=66886.030 rss_kb=319027956
+[value]   eta                 : 106.24075881201458
+[stage] eta end elapsed=66886.030 rss_kb=319027956
+[stage] K begin elapsed=66886.030 rss_kb=319027956
+[value]   ||L^-1||            : 16.846569253782192
+[value]   ||u^||_L4           : 25.820808640607382
+[value]   K term 2|c2|Cs4^2Cs2 : 0.035114940000000018
+[value]   K term 6|c3|u_L4Cs4^3: 0.0046153662612740112
+[value]   K term 6|c3|Cs4^4eta : 0.005886934309129838
+[value]   sum of the K terms  : 0.045617240570403873
+[value]   K (Lipschitz)      : 0.76849400243575161
+[value]   2 K eta             : 163.29077192251287  (2 K eta >= 1)
+[stage] K end elapsed=66886.158 rss_kb=319027956
+[stage] reference begin elapsed=66886.158 rss_kb=319027956
+Linear solver Check || I - RA || < 1: 5.6752030395222202e-14 < 1 ?
+[stage] eigsymge GPiG elapsed=66887.624 rss_kb=319027956
+Linear solver Check || I - RA || < 1: 2.8438742073158299e-13 < 1 ?
+[stage] eigsymge GDiG elapsed=66890.810 rss_kb=319027956
+[value]   rho_L / rho_D       : 4.3584632906007892 / 37.653797995529928
+[value]   (A) C_h route       : 4.1502772162697461   [reference]
+[value]   kappa_L             : 5.1025112812485647   [reference]
+[value]   kappa_D^min         : 6.4480821979774277   [reference]
+Linear solver Check || I - RA || < 1: 2.8423463005478878e-12 < 1 ?
+[stage] eigsymge Lam elapsed=66893.973 rss_kb=319027956
+[value]   (B) matrix + C_h    : 1.5574253223876029   [reference]
+[stage] reference end elapsed=66895.712 rss_kb=319027956
+reduced V_N (ni)     : 1519
+RT_6 (nr)          : 352128
+broken P_6 (nb)     : 129024
+mesh vertex width    : 0  (geometry exact)
+b coeff width        : 0  (b exact)
+u^ coeff width       : 0
+saddle solve (est)   : 21930.146870693134 h  (one lss, 3038 right hand sides)
+dense working set    : 168.86630968749523 GiB
+
+[2nd term]  Theta = (I-R_N)A^-1 f' T^-1 R_N A^-1 f'|_Vperp
+  upper (matrix+flux) : 0.17389270646348609
+  lam_max(YAY,Y) sup   : 0.030238673361196133
+  lambda_min form      : no bound (enclosure of the squared pencil straddles 0)   [reference]
+  lambda_min(Xdn)      : -8.380936065011308e-07 / -7.9911590996611933e-07 (tilde)
+  (A) C_h route       : 4.1502772162697461   [reference]
+  (B) matrix + C_h    : 1.5574253223876029   [reference]
+  rho_L / rho_D       : 4.3584632906007892 / 37.653797995529928
+  ratio (A)/(upper)   : 23.866884935402506 (display)
+[1st term]  (I-R_N) A^-1 f'|_Vperp
+  C_h                 : [0.07427124485857288, 0.07427124485857288]
+  C_p (unit square)   : 0.1827
+  ||b||_inf           : 3.4788703716149012
+  ||div b||_inf       : 1.2079226507921703e-13
+  C_0h classes        : 46 (dictionary 0, cache 0, computed 46)
+  C_0h (upper)        : 0.059625112310825998
+  C_h^2               : [0.0055162178128420856, 0.0055162178128420865]
+  ||g'[u^]||_inf      : 125.78437895654504
+  C1bar / C2bar       : 26.459676406975685 / 12.82103278047998
+  C1*bar / Kbar       : 26.459676406975706 / 1.9651931053010967
+  upper = C_h C2bar   : 0.95223406497881813
+[invertibility, coercivity]  (S u,u) >= alpha ||u||^2
+  gamma (one-sided)   : 125.78437895654505
+  C_h^2 gamma         : 0.69385403177737348
+  nu = min(C_h^2 gamma, C_h C2bar) : 0.69385403177737348
+  1 - mu (upper)      : 0.86774673824085957
+  nu + 2nd            : 0.86774673824085957
+  alpha               : 0.13225326175914043   (> 0: S bijective by Lax-Milgram)
+  ||S^-1|| <=         : 7.5612501854298273
+[existence]  NOLTA 12(1) 2021, Theorem 1 (m = 0): 2 K eta < 1
+  delta (flux)        : 10.303308494075807
+  ||T^-1 g_N||        : 4.1953561286033598e-10
+  ||C T^-1 g_N||      : 1.63895535541478e-11
+  ||T^-1||            : 5.0553846634941344
+  ||T^-1 B||          : 0.92719734706726531
+  ||C T^-1||          : 0.92699417652727079
+  ||S^-1||            : 7.5612501854298273
+  ||L^-1||            : 16.846569253782192
+  ||u^||_L4           : 25.820808640607382
+  K term 2|c2|Cs4^2Cs2 : 0.035114940000000018
+  K term 6|c3|u_L4Cs4^3: 0.0046153662612740112
+  K term 6|c3|Cs4^4eta : 0.005886934309129838
+  sum of the K terms  : 0.045617240570403873
+  eta                 : 106.24075881201458
+  K (Lipschitz)      : 0.76849400243575161
+  2 K eta             : 163.29077192251287
+  2 K eta = 163.29077192251287 >= 1: existence NOT proved
+[total]     || I_Vperp - S ||
+  <= 1st + 2nd        : 1.1261267714423042   (>= 1: Neumann series does NOT apply)
+  kappa_L             : 5.1025112812485647   [reference]
+  kappa_D^min         : 6.4480821979774277   [reference]
+  min of the two      : 5.1025112812485647   [reference]
+66885127 [msec]
+	Command being timed: "/home/egents/bench/domain-ext-g30-20261128/program/build/test_advection_FEM decaprism 2 1 2 30 1800 100000 27 4 1 1000"
+	User time (seconds): 15010056.41
+	System time (seconds): 1574542.64
+	Percent of CPU this job got: 24790%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 18:34:58
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 319027956
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 7392713308
+	Voluntary context switches: 72661270
+	Involuntary context switches: 5376746
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 1480
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

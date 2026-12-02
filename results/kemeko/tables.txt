@@ -1,0 +1,4 @@
+
+# 入隅の細分の表(L 字領域、入隅 (1/2,1/2) への細分)
+k | 基礎の h | sigma | L | 要素数 | N | 辺の最小 | 辺の最大 | Newton の始め方 | max|u^| | C_h | 1-mu | delta_bot | delta_T | tau_T | tau_TB | tau_CT | ell | eta | ell*eta | 2Keta | 2Keta<1 | 経過時間 | 最大 RSS [kB] | TIME gate | 例外などの行 | 最後の [stage] の行
+3 | 1/4 | 1/2 | 8 | 2900 | 12910 | 0.0009765625 | 0.13975424859373686 | interpolated | 64.70363416572981 | 0.04137 | 0.2223 | 0.3142 | 2.169E-8 | 12.91 | 0.03448 | 0.02914 | 12.91 | 0.4042 | 5.215 | 0.2953 | 成立 | 18:11:13 | 532495928 | なし | [value]   lower bound of the 2nd term not available: a lower point matrix is not positive semidefinite; no lower bound is claimed | [stage] reference end elapsed=65468.707 rss_kb=532495928

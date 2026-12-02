@@ -1,0 +1,126 @@
+===== snapshot 2026-11-28T11:06:29+0000 (起動)
+## ps (PID 3165107 とその子孫)
+    PID     ELAPSED   RSS %CPU COMMAND
+3165107       02:25  3968  0.0 bash ./measure_tables.sh lshape:3:1:4:27:1:2:8 decaprism:2:1:2:30:27:4:1:1000
+3165142       00:38  1552  0.0 /usr/bin/time -v /home/egents/bench/domain-ext-g30-20261128/program/build/test_advection_FEM lshape 3 1 4 27 1800 100000 1 2 8
+3165143       00:38 1226664 31563 /home/egents/bench/domain-ext-g30-20261128/program/build/test_advection_FEM lshape 3 1 4 27 1800 100000 1 2 8
+## status.txt
+(無い)
+## 最後に更新されたログ: results/kemeko/lshape_k3_h1-4_init27_s1-2_L8.log
+## その最後の [stage] の 3 行
+[stage] constants_embedding end elapsed=9.020 rss_kb=813952
+[stage] constants end elapsed=9.020 rss_kb=813952
+[stage] newton begin elapsed=9.025 rss_kb=813952
+## free -g
+Mem:            2266          23        2243           0           9        2243
+
+===== snapshot 2026-11-28T17:06:30+0000 (定期)
+## ps (PID 3165107 とその子孫)
+    PID     ELAPSED   RSS %CPU COMMAND
+3165107    06:02:27  3968  0.0 bash ./measure_tables.sh lshape:3:1:4:27:1:2:8 decaprism:2:1:2:30:27:4:1:1000
+3165142    06:00:40  1552  0.0 /usr/bin/time -v /home/egents/bench/domain-ext-g30-20261128/program/build/test_advection_FEM lshape 3 1 4 27 1800 100000 1 2 8
+3165143    06:00:40 350499996 38125 /home/egents/bench/domain-ext-g30-20261128/program/build/test_advection_FEM lshape 3 1 4 27 1800 100000 1 2 8
+## status.txt
+(無い)
+## 最後に更新されたログ: results/kemeko/lshape_k3_h1-4_init27_s1-2_L8.log
+## その最後の [stage] の 3 行
+[stage] saddle_assembly begin elapsed=176.968 rss_kb=33386976
+[stage] saddle_assembly end elapsed=177.407 rss_kb=33386976
+[stage] saddle_lss begin elapsed=178.031 rss_kb=33386976
+## free -g
+Mem:            2266         357        1909           0           9        1909
+
+===== snapshot 2026-11-28T23:06:32+0000 (定期)
+## ps (PID 3165107 とその子孫)
+    PID     ELAPSED   RSS %CPU COMMAND
+3165107    12:02:29  3968  0.0 bash ./measure_tables.sh lshape:3:1:4:27:1:2:8 decaprism:2:1:2:30:27:4:1:1000
+3165142    12:00:42  1552  0.0 /usr/bin/time -v /home/egents/bench/domain-ext-g30-20261128/program/build/test_advection_FEM lshape 3 1 4 27 1800 100000 1 2 8
+3165143    12:00:42 350499996 38262 /home/egents/bench/domain-ext-g30-20261128/program/build/test_advection_FEM lshape 3 1 4 27 1800 100000 1 2 8
+## status.txt
+(無い)
+## 最後に更新されたログ: results/kemeko/lshape_k3_h1-4_init27_s1-2_L8.log
+## その最後の [stage] の 3 行
+[stage] saddle_assembly begin elapsed=176.968 rss_kb=33386976
+[stage] saddle_assembly end elapsed=177.407 rss_kb=33386976
+[stage] saddle_lss begin elapsed=178.031 rss_kb=33386976
+## free -g
+Mem:            2266         358        1907           0          10        1908
+
+===== snapshot 2026-11-29T05:06:34+0000 (定期)
+## ps (PID 3165107 とその子孫)
+    PID     ELAPSED   RSS %CPU COMMAND
+3165107    18:02:31  3968  0.0 bash ./measure_tables.sh lshape:3:1:4:27:1:2:8 decaprism:2:1:2:30:27:4:1:1000
+3165142    18:00:44  1552  0.0 /usr/bin/time -v /home/egents/bench/domain-ext-g30-20261128/program/build/test_advection_FEM lshape 3 1 4 27 1800 100000 1 2 8
+3165143    18:00:44 191069088 33020 /home/egents/bench/domain-ext-g30-20261128/program/build/test_advection_FEM lshape 3 1 4 27 1800 100000 1 2 8
+## status.txt
+(無い)
+## 最後に更新されたログ: results/kemeko/lshape_k3_h1-4_init27_s1-2_L8.log
+## その最後の [stage] の 3 行
+[stage] eigsymge tau_TB (Sr, Yh) elapsed=64281.811 rss_kb=532495928
+[stage] eigsymge tau_CT (Xh, Sr) elapsed=64547.541 rss_kb=532495928
+[stage] eigsymge tau_T (Sr, Sr) elapsed=64810.933 rss_kb=532495928
+## free -g
+Mem:            2266         205        2060           0          10        2061
+
+===== snapshot 2026-11-29T11:06:37+0000 (定期)
+## ps (PID 3165107 とその子孫)
+    PID     ELAPSED   RSS %CPU COMMAND
+3165107  1-00:02:36  3972  0.0 bash ./measure_tables.sh lshape:3:1:4:27:1:2:8 decaprism:2:1:2:30:27:4:1:1000
+3172694    05:49:35  1552  0.0 /usr/bin/time -v /home/egents/bench/domain-ext-g30-20261128/program/build/test_advection_FEM decaprism 2 1 2 30 1800 100000 27 4 1 1000
+3172695    05:49:35 180168416 37788 /home/egents/bench/domain-ext-g30-20261128/program/build/test_advection_FEM decaprism 2 1 2 30 1800 100000 27 4 1 1000
+## status.txt
+2026-11-28T11:05:51+0000 2026-11-29T05:17:04+0000 0 lshape:3:1:4:27:1:2:8
+## 最後に更新されたログ: results/kemeko/decaprism_k2_h1-2_init30_R27-4_a1-1000.log
+## その最後の [stage] の 3 行
+[stage] saddle_assembly begin elapsed=133.061 rss_kb=21083276
+[stage] saddle_assembly end elapsed=136.049 rss_kb=26100612
+[stage] saddle_lss begin elapsed=141.422 rss_kb=34808108
+## free -g
+Mem:            2266         194        2071           0          10        2072
+
+===== snapshot 2026-11-29T17:06:42+0000 (定期)
+## ps (PID 3165107 とその子孫)
+    PID     ELAPSED   RSS %CPU COMMAND
+3165107  1-06:02:39  3972  0.0 bash ./measure_tables.sh lshape:3:1:4:27:1:2:8 decaprism:2:1:2:30:27:4:1:1000
+3172694    11:49:38  1552  0.0 /usr/bin/time -v /home/egents/bench/domain-ext-g30-20261128/program/build/test_advection_FEM decaprism 2 1 2 30 1800 100000 27 4 1 1000
+3172695    11:49:38 180168416 35826 /home/egents/bench/domain-ext-g30-20261128/program/build/test_advection_FEM decaprism 2 1 2 30 1800 100000 27 4 1 1000
+## status.txt
+2026-11-28T11:05:51+0000 2026-11-29T05:17:04+0000 0 lshape:3:1:4:27:1:2:8
+## 最後に更新されたログ: results/kemeko/decaprism_k2_h1-2_init30_R27-4_a1-1000.log
+## その最後の [stage] の 3 行
+[stage] saddle_assembly begin elapsed=133.061 rss_kb=21083276
+[stage] saddle_assembly end elapsed=136.049 rss_kb=26100612
+[stage] saddle_lss begin elapsed=141.422 rss_kb=34808108
+## free -g
+Mem:            2266         194        2071           0          10        2072
+
+===== snapshot 2026-11-29T23:06:44+0000 (定期)
+## ps (PID 3165107 とその子孫)
+    PID     ELAPSED   RSS %CPU COMMAND
+3165107  1-12:02:40  3972  0.0 bash ./measure_tables.sh lshape:3:1:4:27:1:2:8 decaprism:2:1:2:30:27:4:1:1000
+3172694    17:49:40  1552  0.0 /usr/bin/time -v /home/egents/bench/domain-ext-g30-20261128/program/build/test_advection_FEM decaprism 2 1 2 30 1800 100000 27 4 1 1000
+3172695    17:49:40 73637664 25775 /home/egents/bench/domain-ext-g30-20261128/program/build/test_advection_FEM decaprism 2 1 2 30 1800 100000 27 4 1 1000
+## status.txt
+2026-11-28T11:05:51+0000 2026-11-29T05:17:04+0000 0 lshape:3:1:4:27:1:2:8
+## 最後に更新されたログ: results/kemeko/decaprism_k2_h1-2_init30_R27-4_a1-1000.log
+## その最後の [stage] の 3 行
+[stage] C_0h ondemand begin (class [1/1 73/25 256/25 144/25 281/25 329/25], d = 1) elapsed=63801.106 rss_kb=319027956
+[stage] C_0h ondemand end elapsed=64038.853 rss_kb=319027956
+[stage] C_0h ondemand begin (class [1/1 256/25 16/1 281/25 329/25 144/25], d = 1) elapsed=64038.854 rss_kb=319027956
+## free -g
+Mem:            2266          93        2172           0          10        2173
+
+===== snapshot 2026-11-29T23:52:44+0000 (監視する PID が消えた. 最後の記録)
+## ps (PID 3165107 とその子孫)
+(PID 3165107 は無い)
+## status.txt
+2026-11-28T11:05:51+0000 2026-11-29T05:17:04+0000 0 lshape:3:1:4:27:1:2:8
+2026-11-29T05:17:04+0000 2026-11-29T23:52:03+0000 0 decaprism:2:1:2:30:27:4:1:1000
+## 最後に更新されたログ: results/kemeko/decaprism_k2_h1-2_init30_R27-4_a1-1000.log
+## その最後の [stage] の 3 行
+[stage] eigsymge GDiG elapsed=66890.810 rss_kb=319027956
+[stage] eigsymge Lam elapsed=66893.973 rss_kb=319027956
+[stage] reference end elapsed=66895.712 rss_kb=319027956
+## free -g
+Mem:            2266          23        2242           0          10        2243
+

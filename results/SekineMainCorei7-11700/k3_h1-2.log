@@ -1,0 +1,272 @@
+hostname: SekineMainCorei7-11700
+nproc: 16
+date: 2026-11-28T20:03:00+0900
+source: test_advection_FEM.cpp 1e0cc4412cc5a444a650dd78dbfe37ad
+build: g++ -I/home/sekine/domain_ext_scratch/g30/program -std=c++11 -DNDEBUG -DKV_FASTROUND -O3 -m64 /home/sekine/domain_ext_scratch/g30/program/test_advection_FEM.cpp -o /home/sekine/domain_ext_scratch/g30/program/build/test_advection_FEM -L/opt/intel/oneapi/mkl/2026.2/lib/intel64 -Wl,--no-as-needed -lmkl_intel_lp64 -lmkl_intel_thread -lmkl_core -liomp5 -lpthread -lm -ldl -lmpfr -fopenmp -lumfpack -lcholmod -larpack
+MKLROOT: /opt/intel/oneapi/mkl/2026.2
+LD_LIBRARY_PATH: /opt/intel/oneapi/tcm/1.6/lib:/opt/intel/oneapi/umf/1.2/lib:/opt/intel/oneapi/tcm/1.6/env/../lib:/opt/intel/oneapi/tbb/2023.2/env/../lib/intel64/gcc4.8:/opt/intel/oneapi/mpi/2021.19/lib:/opt/intel/oneapi/mkl/2026.2/lib:/opt/intel/oneapi/libfabric/2.6/lib:/opt/intel/oneapi/ippcp/2026.2/lib/:/opt/intel/oneapi/ipp/2026.1/lib:/opt/intel/oneapi/dnnl/2026.1/lib:/opt/intel/oneapi/debugger/2026.2/opt/debugger/lib:/opt/intel/oneapi/compiler/2026.2/opt/compiler/lib:/opt/intel/oneapi/compiler/2026.2/lib:/opt/intel/oneapi/ccl/2022.2/lib/
+ldd (BLAS, LAPACK, OpenMP):
+	libmkl_intel_lp64.so.3 => /opt/intel/oneapi/mkl/2026.2/lib/libmkl_intel_lp64.so.3 (0x00007f0d9fa00000)
+	libmkl_intel_thread.so.3 => /opt/intel/oneapi/mkl/2026.2/lib/libmkl_intel_thread.so.3 (0x00007f0d9d000000)
+	libmkl_core.so.3 => /opt/intel/oneapi/mkl/2026.2/lib/libmkl_core.so.3 (0x00007f0d98800000)
+	libiomp5.so => /opt/intel/oneapi/compiler/2026.2/lib/libiomp5.so (0x00007f0d98200000)
+	libgomp.so.1 => /lib/x86_64-linux-gnu/libgomp.so.1 (0x00007f0d9f960000)
+	libblas.so.3 => /lib/x86_64-linux-gnu/libblas.so.3 (0x00007f0d9870f000)
+	liblapack.so.3 => /lib/x86_64-linux-gnu/liblapack.so.3 (0x00007f0d97200000)
+	libopenblas.so.0 => /lib/x86_64-linux-gnu/libopenblas.so.0 (0x00007f0d94a20000)
+OMP_NUM_THREADS: 16
+OPENBLAS_NUM_THREADS: (unset)
+MKL_NUM_THREADS: 16
+ADV_GRAPHICS_DIV: (unset)
+ADV_C0H_CACHE: (unset)
+ADV_DIAG_Y: (unset)
+run: /usr/bin/time -v /home/sekine/domain_ext_scratch/g30/program/build/test_advection_FEM square 3 1 2 40 8 3  (ADV_PRECISION=17, ulimit -v (unset))
+arguments            : square 3 1 2 40 8 3
+domain               : square  (0,1)^2
+initial value        : 40
+[stage] constants begin elapsed=0.000 rss_kb=19148
+[stage] constants_lambda1 begin elapsed=0.000 rss_kb=19148
+[stage] constants_lambda1 end elapsed=5.949 rss_kb=372732
+[stage] constants_embedding begin elapsed=5.949 rss_kb=372732
+[stage] constants_embedding end elapsed=6.562 rss_kb=372732
+constants mesh       : h_e = 1/64 (exact rational), 32768 elements, 16641 vertices
+|Omega|              : [1, 1]
+lambda_1 lower bound : 19.737174308251756
+C_s2 upper (raw)     : 0.22509067923625203
+C_s4 upper (A.2)     : 0.31830988618379813
+C_s4 upper (A.3)     : 0.39895256067587909
+C_s4 upper (raw)     : 0.31830988618379813  (route A.2)
+C_s2 (rounded up)    : 2251/10000
+C_s4 (rounded up)    : 3184/10000
+constants time [s]   : 6.5619622770000001
+[stage] constants end elapsed=6.562 rss_kb=372732
+[stage] newton begin elapsed=6.564 rss_kb=372732
+P^3,  h = 1/2 (exact rational)
+b                    : R [ -y+1/2, x-1/2 ],  R = 27/4 (exact rational)
+Number of elements   : 32
+Number of dof        : 169
+Number of unknowns   : 121
+8 [msec]
+i = 0, 1.7838269115487091 <= 1.1368683772161603e-13
+i = 1, 0.48237744388927606 <= 1.1368683772161603e-13
+i = 2, 0.29230726473469959 <= 1.1368683772161603e-13
+i = 3, 0.12252803299494028 <= 1.1368683772161603e-13
+i = 4, 0.016571152135702663 <= 1.1368683772161603e-13
+i = 5, 0.00029143934329633184 <= 1.1368683772161603e-13
+i = 6, 8.3947869448515638e-08 <= 1.1368683772161603e-13
+Convergence : i = 7, 8.2233711652267059e-15 <= 1.1368683772161603e-13
+13 [msec]
+Convergence          : true
+max | uh |           : 29.535500184043435
+(F'u^,u^) upper     : -3466.733516166415
+|u^|_H10^2 lower    : 3466.7335161664337
+(F'u^,u^)/|u^|^2 up : -0.99999999999999456
+[stage] newton end elapsed=6.589 rss_kb=372732
+Graphics             : 96 points / 32 cells -> advection_2dfem_points.dat, advection_2dfem_cells.dat
+
+--- verified || I_{V_perp} - S || (non-self-adjoint) ---
+[stage] mesh_and_spaces begin elapsed=6.589 rss_kb=372732
+[value] reduced V_N (ni)     : 121
+[value] RT_6 (nr)          : 1736
+[value] broken P_6 (nb)     : 896
+[stage] mesh_and_spaces end elapsed=6.589 rss_kb=372732
+[value] dense working set    : 0.039290711283683777 GiB
+[value] saddle solve (est)   : 0.020457474578925997 h  (one lss, 242 right hand sides)
+[stage] materials begin elapsed=6.589 rss_kb=372732
+Linear solver Check || I - RA || < 1: 3.0328506219132874e-14 < 1 ?
+Linear solver Check || I - RA || < 1: 3.0328506219132874e-14 < 1 ?
+[stage] materials end elapsed=7.610 rss_kb=372732
+[stage] saddle_assembly begin elapsed=7.610 rss_kb=372732
+[stage] saddle_assembly end elapsed=7.613 rss_kb=372732
+[value]   saddle scaling exponent min/max : -8 4
+[stage] saddle_lss begin elapsed=7.617 rss_kb=372732
+[stage] saddle_lss end elapsed=10.623 rss_kb=372732
+[value]   saddle ||RA-I||_inf sup : 6.8763711253128441e-11
+[value]   saddle residual sup     : 7.006611489213756e-10
+[value]   saddle rows done        : 2632
+[value]   saddle verify stage     : 4
+[stage] Y_Yt_assembly begin elapsed=10.659 rss_kb=372732
+[stage] Y_Yt_assembly end elapsed=11.325 rss_kb=372732
+[stage] second_term begin elapsed=11.325 rss_kb=372732
+Linear solver Check || I - RA || < 1: 7.1342248418478493e-14 < 1 ?
+Linear solver Check || I - RA || < 1: 7.1342248418478493e-14 < 1 ?
+[stage] eigsymge Yh elapsed=11.356 rss_kb=372732
+[value]   Y-hat shift t        : 1.58985525514052e-07
+[value]   X-hat shift t        : 1.5850009529945185e-07
+[value]   upper (matrix+flux) : 0.0037024012747133516
+[value]   lam_max(YAY,Y) sup   : 1.370777519899905e-05
+[stage] second_term end elapsed=11.364 rss_kb=372732
+[stage] lambda_min_form begin elapsed=11.364 rss_kb=372732
+Linear solver Check || I - RA || < 1: 0.022733088548550055 < 1 ?
+[stage] eigsymge W_Y elapsed=11.368 rss_kb=372732
+[value]   lambda_min form      : no bound   [reference]
+[stage] lambda_min_form end elapsed=11.373 rss_kb=372732
+[stage] second_term_lower begin elapsed=11.373 rss_kb=372732
+[stage] lower_bound_of_X lss_Sr (m = 529) elapsed=11.390 rss_kb=372732
+Linear solver Check || I - RA || < 1: 3.0328506219132874e-14 < 1 ?
+[stage] lower_bound_of_X lss_K elapsed=11.426 rss_kb=372732
+Linear solver Check || I - RA || < 1: 1.1827869872463406e-05 < 1 ?
+[stage] eigsym Xdn_psd elapsed=11.489 rss_kb=372732
+[stage] lower_bound_of_X lss_Sr (m = 529) elapsed=11.508 rss_kb=372732
+Linear solver Check || I - RA || < 1: 3.0328506219132874e-14 < 1 ?
+[stage] lower_bound_of_X lss_K elapsed=11.547 rss_kb=372732
+Linear solver Check || I - RA || < 1: 1.1827869872463406e-05 < 1 ?
+[stage] eigsym Xdn_psd elapsed=11.599 rss_kb=372732
+Linear solver Check || I - RA || < 1: 7.1342248418478493e-14 < 1 ?
+Linear solver Check || I - RA || < 1: 7.1342248418478493e-14 < 1 ?
+[stage] eigsymge Xdn elapsed=11.613 rss_kb=372732
+[value]   lower               : 0.0036964213363916486
+[stage] eigsymge Y_Xdn elapsed=11.617 rss_kb=372732
+[stage] eigsymge Yt_Xtdn elapsed=11.622 rss_kb=372732
+[value]   sqrt(rho rho~) <=   : 1.2401303971189037
+[value]   lambda_min(Xdn)      : 2.046205674890429e-06 / 2.0472198521531157e-06 (tilde)
+[stage] second_term_lower end elapsed=11.631 rss_kb=372732
+[stage] C_h begin elapsed=11.631 rss_kb=372732
+Linear solver Check || I - RA || < 1: 3.0328506219132874e-14 < 1 ?
+Linear solver Check || I - RA || < 1: 7.8238909756632796e-13 < 1 ?
+[value]   C_h                 : [0.084636184148501534, 0.084636184148501561]
+[stage] C_h end elapsed=11.754 rss_kb=372732
+[stage] first_term begin elapsed=11.754 rss_kb=372732
+[value]   C_p (unit square)   : 0.22510000000000002
+[value]   ||b||_inf           : 4.7729707730091961
+[value]   ||div b||_inf       : 0
+[value]   ||2 u^||_inf        : 59.071000368086871
+[value]   C1bar / C2bar       : 18.069852955865557 / 9.7725148379988003
+[value]   C1*bar / Kbar       : 18.069852955865557 / 1.5293634023089826
+[value]   upper = C_h C2bar   : 0.82710836542283039
+[value]   <= 1st + 2nd        : 0.83081076669754383
+[stage] first_term end elapsed=11.754 rss_kb=372732
+[stage] coercivity begin elapsed=11.754 rss_kb=372732
+[value]   gamma (one-sided)   : 59.071000368086871
+[value]   C_h^2 gamma         : 0.42314233214300823
+[value]   nu = min(C_h^2 gamma, C_h C2bar) : 0.42314233214300823
+[value]   1 - mu (upper)      : 0.42684473341772167
+[value]   alpha               : 0.57315526658227833
+[value]   ||S^-1|| <=         : 1.7447279268024432
+[stage] coercivity end elapsed=11.754 rss_kb=372732
+[stage] residuals begin elapsed=11.754 rss_kb=372732
+Linear solver Check || I - RA || < 1: 3.0328506219132874e-14 < 1 ?
+Linear solver Check || I - RA || < 1: 7.4603667433470947e-14 < 1 ?
+[value]   delta (flux)        : 0.67883808209646024
+[value]   ||T^-1 g_N||        : 1.0596932287345168e-11
+[value]   ||C T^-1 g_N||      : 3.0522335271752338e-13
+[stage] residuals end elapsed=11.761 rss_kb=372732
+[stage] tau_T_TB_CT begin elapsed=11.761 rss_kb=372732
+[value]   tau_TB Y-hat shift t : 1.58985525514052e-07
+Linear solver Check || I - RA || < 1: 7.1342248418478493e-14 < 1 ?
+Linear solver Check || I - RA || < 1: 7.1342248418478493e-14 < 1 ?
+[stage] eigsymge tau_TB (Sr, Yh) elapsed=11.778 rss_kb=372732
+[value]   ||T^-1 B||          : 0.084968567830806793
+[value]   tau_CT X-hat shift t : 1.5850009529945185e-07
+Linear solver Check || I - RA || < 1: 7.1342248418478493e-14 < 1 ?
+Linear solver Check || I - RA || < 1: 7.1342248418478493e-14 < 1 ?
+[stage] eigsymge tau_CT (Xh, Sr) elapsed=11.795 rss_kb=372732
+[value]   ||C T^-1||          : 0.085027169562813393
+Linear solver Check || I - RA || < 1: 7.1342248418478493e-14 < 1 ?
+Linear solver Check || I - RA || < 1: 7.1342248418478493e-14 < 1 ?
+[stage] eigsymge tau_T (Sr, Sr) elapsed=11.807 rss_kb=372732
+[value]   ||T^-1||            : 2.5874939929704479
+[stage] tau_T_TB_CT end elapsed=11.812 rss_kb=372732
+[stage] eta begin elapsed=11.812 rss_kb=372732
+[value]   eta                 : 1.1886555075428462
+[stage] eta end elapsed=11.812 rss_kb=372732
+[stage] K begin elapsed=11.812 rss_kb=372732
+[value]   ||L^-1||            : 2.6250803143853827
+[value]   2 C_s4^2 C_s2       : 0.045640627712000018
+[value]   K (Lipschitz)      : 0.11981031334296323
+[value]   2 K eta             : 0.28482637763109481  (2 K eta < 1)
+[stage] K end elapsed=11.812 rss_kb=372732
+[stage] reference begin elapsed=11.812 rss_kb=372732
+Linear solver Check || I - RA || < 1: 5.5801462843212199e-14 < 1 ?
+[stage] eigsymge GPiG elapsed=11.821 rss_kb=372732
+Linear solver Check || I - RA || < 1: 3.0328506219132874e-14 < 1 ?
+[stage] eigsymge GDiG elapsed=11.831 rss_kb=372732
+[value]   rho_L / rho_D       : 2.1473373865064258 / 12.998106125460007
+[value]   (A) C_h route       : 1.7760807157646625   [reference]
+[value]   kappa_L             : 2.6031890811874931   [reference]
+[value]   kappa_D^min         : 2.5095764964037888   [reference]
+Linear solver Check || I - RA || < 1: 3.0143424767209105e-13 < 1 ?
+[stage] eigsymge Lam elapsed=11.841 rss_kb=372732
+[value]   (B) matrix + C_h    : 0.63328055464832911   [reference]
+[stage] reference end elapsed=11.848 rss_kb=372732
+reduced V_N (ni)     : 121
+RT_6 (nr)          : 1736
+broken P_6 (nb)     : 896
+mesh vertex width    : 0  (geometry exact)
+b coeff width        : 0  (b exact)
+u^ coeff width       : 0
+saddle solve (est)   : 0.020457474578925997 h  (one lss, 242 right hand sides)
+dense working set    : 0.039290711283683777 GiB
+
+[2nd term]  Theta = (I-R_N)A^-1 f' T^-1 R_N A^-1 f'|_Vperp
+  upper (matrix+flux) : 0.0037024012747133516
+  lower               : 0.0036964213363916486
+  bracket width       : 0.16177642583192348 % (display)
+  sqrt(rho rho~) <=   : 1.2401303971189037
+  lam_max(YAY,Y) sup   : 1.370777519899905e-05
+  lambda_min form      : no bound (enclosure of the squared pencil straddles 0)   [reference]
+  lambda_min(Xdn)      : 2.046205674890429e-06 / 2.0472198521531157e-06 (tilde)
+  (A) C_h route       : 1.7760807157646625   [reference]
+  (B) matrix + C_h    : 0.63328055464832911   [reference]
+  rho_L / rho_D       : 2.1473373865064258 / 12.998106125460007
+  ratio (A)/(upper)   : 479.71048624440931 (display)
+[1st term]  (I-R_N) A^-1 f'|_Vperp
+  C_h                 : [0.084636184148501534, 0.084636184148501561]
+  C_p (unit square)   : 0.22510000000000002
+  ||b||_inf           : 4.7729707730091961
+  ||div b||_inf       : 0
+  ||2 u^||_inf        : 59.071000368086871
+  C1bar / C2bar       : 18.069852955865557 / 9.7725148379988003
+  C1*bar / Kbar       : 18.069852955865557 / 1.5293634023089826
+  upper = C_h C2bar   : 0.82710836542283039
+[invertibility, coercivity]  (S u,u) >= alpha ||u||^2
+  gamma (one-sided)   : 59.071000368086871
+  C_h^2 gamma         : 0.42314233214300823
+  nu = min(C_h^2 gamma, C_h C2bar) : 0.42314233214300823
+  1 - mu (upper)      : 0.42684473341772167
+  nu + 2nd            : 0.42684473341772161
+  alpha               : 0.57315526658227833   (> 0: S bijective by Lax-Milgram)
+  ||S^-1|| <=         : 1.7447279268024432
+[existence]  NOLTA 12(1) 2021, Theorem 1 (m = 0): 2 K eta < 1
+  delta (flux)        : 0.67883808209646024
+  ||T^-1 g_N||        : 1.0596932287345168e-11
+  ||C T^-1 g_N||      : 3.0522335271752338e-13
+  ||T^-1||            : 2.5874939929704479
+  ||T^-1 B||          : 0.084968567830806793
+  ||C T^-1||          : 0.085027169562813393
+  ||S^-1||            : 1.7447279268024432
+  ||L^-1||            : 2.6250803143853827
+  2 C_s4^2 C_s2       : 0.045640627712000018
+  eta                 : 1.1886555075428462
+  K (Lipschitz)      : 0.11981031334296323
+  2 K eta             : 0.28482637763109481
+  2 K eta < 1: a solution exists with ||u* - u^||_H10 <= 1.2880411594171377, unique in the closed ball of radius 2 eta
+[total]     || I_Vperp - S ||
+  <= 1st + 2nd        : 0.83081076669754383   (< 1: Neumann series applies)
+  kappa_L             : 2.6031890811874931   [reference]
+  kappa_D^min         : 2.5095764964037888   [reference]
+  min of the two      : 2.5095764964037888   [reference]
+5259 [msec]
+	Command being timed: "/home/sekine/domain_ext_scratch/g30/program/build/test_advection_FEM square 3 1 2 40 8 3"
+	User time (seconds): 128.54
+	System time (seconds): 3.44
+	Percent of CPU this job got: 1111%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:11.87
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 372732
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 253116
+	Voluntary context switches: 548
+	Involuntary context switches: 2047
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 40
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
