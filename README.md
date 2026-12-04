@@ -3,11 +3,10 @@
 Programs and computational results for the paper
 
 > Kouta Sekine,
-> *Verifying the bijectivity of linearized elliptic operators using Schur complement coercivity and the hypercircle method*
-> (in Japanese).
+> *Verifying the bijectivity of linearized elliptic operators using Schur complement coercivity and the hypercircle method*.
 
 The program `test_advection_FEM.cpp` verifies, with interval arithmetic, the bijectivity of the linearized operator
-of the semilinear elliptic problem with an advection term
+of the semilinear elliptic problem with a convection term
 
     -Δu = b·∇u + g(u) in Ω,   u = 0 on ∂Ω,
 
